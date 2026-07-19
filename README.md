@@ -1,16 +1,20 @@
-# Computational Graphics and Visualizations
+# OpenGL Zen Garden Simulation
+<img width="1002" height="645" alt="579658896-60f33c52-a53f-473f-b8f4-fe7798311400" src="https://github.com/user-attachments/assets/07374abd-85dd-4785-9bcc-0c4a5254e398" />
 
-DESIGNING SOFTWARE
+A 3D simulation replicating a Zen garden environment, built to demonstrate complex spatial reasoning, modular scene assembly, and low-level memory buffer management. This project utilizes geometric primitives and transformations to render organic and man-made forms within a digital space.
 
-Approaching software design for this 3D environment required a fundamental shift from linear logic to spatial decomposition. My process began with an analytical breakdown of real-world references—specifically the Juniper bush, basalt stones, and wooden rake—to identify the geometric primitives required to represent organic forms within a digital space. This project helped me craft essential skills in modular scene assembly, where I learned to define complex meshes in local coordinate spaces before applying transformations to unify them within the global world view. I followed a "Reference-to-Primitive" workflow, moving from visual analysis to vertex mapping, which ensured that each object maintained its intended scale and orientation. These design tactics are highly transferable to future software engineering challenges; the ability to break a complex system into independent, modular components that interact within a shared environment is a cornerstone of scalable architecture, whether in graphics or full-stack application development.
+### 🛠️ Core Technologies
+* **Language:** C++
+* **Graphics API:** OpenGL
+* **Mathematical Concepts:** Linear Algebra, Vector Calculus, Matrix Transformations (MVP)
 
-DEVELOPING PROGRAMS
+### 🚀 Key Features
+* **6-DOF Camera System:** Fully navigable environment with six degrees of freedom.
+* **Custom Controls:** Keyboard navigation using WASD for horizontal/depth traversal and QE for vertical elevation, alongside mouse scroll wheel integration for dynamic camera speed adjustments.
+* **Dynamic Rendering:** Real-time toggling between Perspective (P) and Orthographic (O) displays, including programmed pitch resets for precise edge-on plane viewing. 
+* **Advanced Lighting:** Implementation of the Phong lighting model, utilizing a primary Directional Light for global illumination and a secondary Point Light to eliminate complete shadows.
 
-Developing software for a 3D environment requires an approach grounded in incremental construction and iterative testing. During the creation of the Zen Garden, I implemented a strategy of object-level isolation, where each element—the Juniper bush, the basalt stones, and the wooden rake—was treated as a standalone module before being integrated into the global scene. This allowed me to debug vertex buffers and coordinate transformations in a controlled environment.
-Iteration was central to the development process, involving a continuous cycle of adjusting Model-View-Projection (MVP) matrices and visually auditing the results to ensure proper scale and spatial depth. My approach evolved significantly across the project milestones; while early work focused on simply rendering basic shapes, the final stages prioritized the creation of more modular and reusable code structures. This transition from hard-coding specific values to designing flexible, functional logic made the final assembly of the scene both more efficient and technically sound.
-
-COMPUTER SCIENCE AND FUTURE GOALS
-
-The study of computational graphics and visualizations serves as a vital bridge between abstract mathematical theory and tangible, functional results. From an educational perspective, mastering the OpenGL pipeline has solidified my understanding of linear algebra and vector calculus—the same mathematical foundation required for training and optimizing Artificial Intelligence models. This experience provides a rigorous foundation for future coursework in computer vision and machine learning hardware. Professionally, the spatial reasoning and UI/UX principles honed during this project are directly applicable to the Cybersecurity landscape. Whether architecting 3D visualizations for real-time threat detection or managing low-level memory buffers to ensure system integrity, the ability to translate intricate, high-dimensional datasets into intuitive formats is a critical skill. By merging technical proficiency with a user-centric design philosophy, I am better equipped to build secure, intelligent software solutions that are as accessible as they are powerful.
-
-<img width="1002" height="682" alt="image" src="https://github.com/user-attachments/assets/60f33c52-a53f-473f-b8f4-fe7798311400" />
+### 🧠 Technical Implementation
+To ensure scalable and maintainable architecture, the application relies on a modular code structure separating initialization from rendering logic. 
+* Developed centralized hubs like `SetupSceneLights()` and `DefineObjectMaterials()` for highly reusable visual parameters. 
+* Utilized a `SetTransformations()` helper function to abstract complex matrix multiplication, encapsulating translation, rotation, and scaling into single calls to keep the render loop readable and efficient.
